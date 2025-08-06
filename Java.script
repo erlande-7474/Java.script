@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JavaScript Basics Example</title>
+</head>
+<body>
+
+  <h2>JavaScript Basics Demo</h2>
+  
+  <label for="ageInput">Enter your age:</label>
+  <input type="number" id="ageInput" />
+  <button onclick="checkAge()">Check Age</button>
+  
+  <p id="result"></p>
+  
+  <script>
+    // Function to capture input, use conditionals, and output results
+    function checkAge() {
+      // 1. Capture user input from the input field
+      const age = parseInt(document.getElementById('ageInput').value);
+      
+      // 2. Check if age is a valid number
+      if (isNaN(age)) {
+        console.log('Invalid input: Please enter a number.');
+        document.getElementById('result').textContent = 'Please enter a valid number for age.';
+        return; // stop function if input invalid
+      }
+      
+      // 3. Use if/else conditional to check age category
+      let message;
+      if (age < 18) {
+        message = 'You are a minor.';
+      } else if (age >= 18 && age < 65) {
+        message = 'You are an adult.';
+      } else {
+        message = 'You are a senior.';
+      }
+      
+      // 4. Output the result to console and webpage
+      console.log('Age entered:', age);
+      console.log(message);
+      document.getElementById('result').textContent = message;
+    }
+  </script>
+
+</body>
+</html>
